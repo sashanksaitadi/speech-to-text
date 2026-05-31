@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceScript - Premium Speech to Text</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="container">
+        <!-- Main Card -->
+        <div class="app-card">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-waveform"></i>
+                    </div>
+                    <h1>VoiceScript</h1>
+                </div>
+                <p class="subtitle">Convert audio files to editable text instantly using speech recognition</p>
+            </header>
+
+            <!-- Error Banner -->
+            <div id="error-banner" class="alert-banner error-banner hidden">
+                <div class="alert-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="alert-content">
+                    <span id="error-message">An error occurred during transcription.</span>
+                </div>
+                <button id="close-error" class="close-alert-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Upload Area -->
+            <div id="drop-zone" class="upload-dropzone">
+                <input type="file" id="file-input" class="file-input" accept=".wav,.mp3,.flac">
+                <div class="dropzone-content">
+                    <div class="upload-icon-container">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    </div>
+                    <h3>Drag & drop your audio file</h3>
+                    <p class="or-text">or click to browse from computer</p>
+                    <div class="file-tags">
+                        <span class="tag wav">.WAV</span>
+                        <span class="tag mp3">.MP3</span>
+                        <span class="tag flac">.FLAC</span>
+                    </div>
+                    <p class="max-size-hint">Max file size: 15 MB</p>
+                </div>
+            </div>
+
+            <!-- File Selected Status -->
+            <div id="file-selected-card" class="file-card hidden">
+                <div class="file-info">
+                    <div class="file-icon">
+                        <i class="fa-solid fa-file-audio"></i>
+                    </div>
+                    <div class="file-details">
+                        <h4 id="selected-filename">audio_recording.mp3</h4>
+                        <p id="selected-filesize">2.4 MB</p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button id="cancel-upload-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-trash-can"></i> Clear
+                    </button>
+                    <button id="start-transcribe-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-circle-play"></i> Transcribe
+                    </button>
+                </div>
+            </div>
+
+            <!-- Processing / Progress Loader -->
+            <div id="processing-card" class="processing-card hidden">
+                <div class="loader-wave">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+                <div class="processing-text">
+                    <h3 id="processing-status-title">Transcribing Audio</h3>
+                    <p id="processing-status-desc">Uploading your audio file to server...</p>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Transcription Results -->
+            <div id="results-card" class="results-card hidden">
+                <div class="results-header">
+                    <div class="results-title-info">
+                        <h3>Transcription Output</h3>
+                        <p id="result-filename" class="result-filename">filename.mp3</p>
+                    </div>
+                    <div id="confidence-badge" class="confidence-badge hidden">
+                        <span class="confidence-dot"></span>
+                        <span id="confidence-value">95.2% Confidence</span>
+                    </div>
+                </div>
+                
+                <div class="textarea-wrapper">
+                    <textarea id="transcript-textarea" class="transcript-textarea" placeholder="Your transcribed text will appear here..."></textarea>
+                </div>
+
+                <div class="results-actions">
+                    <button id="upload-another-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Upload Another
+                    </button>
+                    <div class="action-group">
+                        <button id="copy-btn" class="btn btn-tertiary">
+                            <i class="fa-regular fa-copy"></i> Copy Text
+                        </button>
+                        <button id="download-btn" class="btn btn-primary">
+                            <i class="fa-solid fa-download"></i> Download TXT
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Notification Toast for Copy to Clipboard -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span>Copied to clipboard!</span>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>
